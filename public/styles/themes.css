@@ -1,0 +1,285 @@
+:root {
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --tap-min: 46px;
+  --transition-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Theme 1: iOS Clean (Default) */
+body[data-theme="ios-clean"] {
+  --bg-page: linear-gradient(145deg, #eef2ff 0%, #f8fafc 48%, #e0f2fe 100%);
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-elevated: rgba(255, 255, 255, 0.94);
+  --surface-tile: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
+  --surface-tile-used: rgba(148, 163, 184, 0.22);
+  --border-hairline: rgba(15, 23, 42, 0.1);
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --text-tile: #facc15;
+  --accent-primary: #2563eb;
+  --accent-secondary: #0ea5e9;
+  --accent-gold: #d97706;
+  --accent-danger: #dc2626;
+  --accent-success: #16a34a;
+  --shadow-card: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --blur-amount: 18px;
+}
+
+/* Theme 2: Futuristic Neon */
+body[data-theme="futuristic-neon"] {
+  --bg-page: radial-gradient(circle at top center, #0f1d38 0%, #070b14 55%, #04060c 100%);
+  --surface-glass: rgba(13, 22, 40, 0.78);
+  --surface-elevated: rgba(18, 30, 54, 0.92);
+  --surface-tile: linear-gradient(160deg, rgba(0, 229, 255, 0.16) 0%, rgba(15, 23, 42, 0.92) 100%);
+  --surface-tile-used: rgba(30, 41, 59, 0.32);
+  --border-hairline: rgba(0, 229, 255, 0.28);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-tile: #00e5ff;
+  --accent-primary: #00e5ff;
+  --accent-secondary: #f59e0b;
+  --accent-gold: #fbbf24;
+  --accent-danger: #fb7185;
+  --accent-success: #34d399;
+  --shadow-card: 0 0 28px rgba(0, 229, 255, 0.14);
+  --blur-amount: 16px;
+}
+
+/* Theme 3: Minimal Studio */
+body[data-theme="minimal-studio"] {
+  --bg-page: #0a1438;
+  --surface-glass: #101e4d;
+  --surface-elevated: #162761;
+  --surface-tile: #1d398f;
+  --surface-tile-used: rgba(255, 255, 255, 0.06);
+  --border-hairline: rgba(255, 255, 255, 0.16);
+  --text-primary: #ffffff;
+  --text-muted: #cbd5e1;
+  --text-tile: #fde047;
+  --accent-primary: #fde047;
+  --accent-secondary: #60a5fa;
+  --accent-gold: #fde047;
+  --accent-danger: #f87171;
+  --accent-success: #4ade80;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --blur-amount: 0px;
+}
+
+/* Theme 4: Easy / Accessible */
+body[data-theme="easy-accessible"] {
+  --bg-page: #ffffff;
+  --surface-glass: #f8fafc;
+  --surface-elevated: #ffffff;
+  --surface-tile: #111827;
+  --surface-tile-used: #e2e8f0;
+  --border-hairline: #0f172a;
+  --text-primary: #000000;
+  --text-muted: #1e293b;
+  --text-tile: #fde047;
+  --accent-primary: #1d4ed8;
+  --accent-secondary: #047857;
+  --accent-gold: #b45309;
+  --accent-danger: #b91c1c;
+  --accent-success: #15803d;
+  --shadow-card: 0 4px 0 #0f172a;
+  --blur-amount: 0px;
+  --tap-min: 58px;
+  font-size: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  transition: background 0.35s var(--transition-spring), color 0.25s ease;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount));
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.elevated-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-primary {
+  min-height: var(--tap-min);
+  border-radius: var(--radius-btn);
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s var(--transition-spring), opacity 0.15s ease, box-shadow 0.2s ease;
+}
+
+body[data-theme="futuristic-neon"] .btn-primary,
+body[data-theme="minimal-studio"] .btn-primary {
+  color: #070b14;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  min-height: var(--tap-min);
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s var(--transition-spring);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.btn-ghost:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.clue-tile {
+  background: var(--surface-tile);
+  color: var(--text-tile);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  min-height: 62px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s var(--transition-spring), box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.clue-tile:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.clue-tile:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.clue-tile.used {
+  background: var(--surface-tile-used);
+  color: transparent;
+  cursor: default;
+  box-shadow: none;
+  opacity: 0.4;
+}
+
+/* Pulsing buzzer button */
+.buzzer-btn {
+  min-height: 76px;
+  border-radius: 22px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transition: transform 0.12s var(--transition-spring), box-shadow 0.2s ease;
+}
+
+.buzzer-btn.open {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  animation: pulseRing 1.4s infinite;
+}
+
+.buzzer-btn.waiting {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #ffffff;
+}
+
+.buzzer-btn.locked {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #ffffff;
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.phrasing-pill {
+  min-height: var(--tap-min);
+  border-radius: 12px;
+  border: 1.5px solid var(--border-hairline);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s var(--transition-spring);
+}
+
+.phrasing-pill.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+  transform: scale(1.03);
+}
+
+body[data-theme="futuristic-neon"] .phrasing-pill.active,
+body[data-theme="minimal-studio"] .phrasing-pill.active {
+  color: #070b14;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.floating-emote {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 60;
+  animation: floatUp 1.6s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translate(-50%, 20px) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, 0px) scale(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -90px) scale(1.2); }
+}
