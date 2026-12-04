@@ -1,0 +1,9 @@
+{
+  "name": "Jeopardy Multiplayer Studio",
+  "short_name": "Jeopardy",
+  "description": "Real-time multiplayer Jeopardy with 4 live themes, Who/What is/are phrasing, Smart AI bots, and Daily Jeopardy Drop.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070B14",
+  "theme_color": "#00E5FF"
+}
