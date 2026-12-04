@@ -1,0 +1,24 @@
+{
+  "name": "jeopardy-multiplayer-studio",
+  "version": "1.0.0",
+  "description": "Full-stack real-time multiplayer Jeopardy trivia game with WebSocket rooms, Smart AI bots, 4 live themes, Who/What is/are phrasing engine, Daily Drop, and Host Pro CSV importer.",
+  "type": "module",
+  "main": "server/index.mjs",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs",
+    "test": "node --test tests/multiplayer.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "jeopardy",
+    "trivia",
+    "multiplayer",
+    "websocket",
+    "pwa",
+    "game"
+  ],
+  "license": "MIT"
+}
